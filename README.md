@@ -1,19 +1,9 @@
-# fenecy
+fenecy
 
-My Python Telegram bot for practicing Aiogram.
+This is my Telegram bot made with Python and Aiogram. I made it to practice Python.
 
-It can:
-- Square a number with `/square`
-- Make text uppercase with `/upper`
-- Reply with your name using `/name`
-- Play a small luck game with `/luck` or `/удача`
-- Save a name, login and test password with `/register`
-- Find a saved user by login with `/find`
+The bot can square numbers, turn words into uppercase, reply with a name and run a simple luck game. It can also save users in an SQLite database and find them by login.
 
-To run it:
+To run the bot, install the libraries with pip install -r requirements.txt, create a .env file with TOKEN=your_bot_token, and run python step_aiogram_bot.py.
 
-1. Install the libraries: `pip install -r requirements.txt`
-2. Create a `.env` file and add `TOKEN=your_bot_token`
-3. Run `python step_aiogram_bot.py`
-
-The bot uses SQLite to save users. Only use a made-up password for testing.
+Use a test password, not a real one.
