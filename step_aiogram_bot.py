@@ -9,8 +9,16 @@ from aiogram.filters import Command
 from aiogram.types import Message
 from dotenv import load_dotenv
 
-load_dotenv()
-bot = Bot(token=os.getenv("TOKEN"))
+from pathlib import Path
+
+folder = Path(__file__).resolve().parent
+load_dotenv(folder / ".env")
+token = os.getenv("TOKEN")
+
+if not token:
+    raise RuntimeError("Токен не найден. Создай файл .env рядом со step_aiogram_bot.py и добавь TOKEN=твой_токен_от_BotFather")
+
+bot = Bot(token=token)
 dp = Dispatcher()
 
 waiting = {}
@@ -113,7 +121,7 @@ async def messages(message: Message):
         login = users[user_id]["login"]
         password = hashlib.sha256(text.encode()).hexdigest()
         try:
-            with sqlite3.connect("step_users.db") as db:
+            with sqlite3.connect(folder / "step_users.db") as db:
                 db.execute(
                     "INSERT INTO users (name, login, password_hash) VALUES (?, ?, ?)",
                     (name, login, password)
@@ -125,7 +133,7 @@ async def messages(message: Message):
         users.pop(user_id, None)
 
     elif step == "find":
-        with sqlite3.connect("step_users.db") as db:
+        with sqlite3.connect(folder / "step_users.db") as db:
             result = db.execute(
                 "SELECT name FROM users WHERE login = ?", (text,)
             ).fetchone()
@@ -140,7 +148,7 @@ async def messages(message: Message):
 
 
 async def main():
-    with sqlite3.connect("step_users.db") as db:
+    with sqlite3.connect(folder / "step_users.db") as db:
         db.execute(
             "CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, name TEXT, login TEXT UNIQUE, password_hash TEXT)"
         )
