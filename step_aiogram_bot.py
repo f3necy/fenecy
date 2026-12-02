@@ -12,10 +12,7 @@ from dotenv import load_dotenv
 from pathlib import Path
 
 folder = Path(__file__).resolve().parent
-env_file = folder / ".env"
-if not env_file.is_file():
-    env_file = folder / "pizza_bot" / ".env"
-load_dotenv(env_file)
+load_dotenv(folder / ".env")
 token = os.getenv("TOKEN")
 
 if not token:
